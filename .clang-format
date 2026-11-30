@@ -5,3 +5,8 @@ IndentWidth: 4
 TabWidth: 4
 ContinuationIndentWidth: 8
 AccessModifierOffset: -4
+AllowShortCaseLabelsOnASingleLine: true
+AlignConsecutiveShortCaseStatements:
+  Enabled: true
+ColumnLimit: 120
+AllowShortFunctionsOnASingleLine: Inline
