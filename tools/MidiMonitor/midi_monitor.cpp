@@ -29,19 +29,20 @@ struct MonitorState {
  */
 const char* MessageTypeName(uint8_t status) {
 	switch (status & 0xF0) {
-		case 0x80:	return "Note Off";
-		case 0x90:	return "Note On";
-		case 0xA0:	return "Poly Pressure";
-		case 0xB0:	return "Control Change";
-		case 0xC0:	return "Program Change";
-		case 0xD0:	return "Channel Pressure";
-		case 0xE0:	return "Pitch Bend";
-		default:	return "System";
+		case 0x80: return "Note Off";
+		case 0x90: return "Note On";
+		case 0xA0: return "Poly Pressure";
+		case 0xB0: return "Control Change";
+		case 0xC0: return "Program Change";
+		case 0xD0: return "Channel Pressure";
+		case 0xE0: return "Pitch Bend";
+		default:   return "System";
 	}
 }
 
 /**
- * @brief MIDIメッセージの受信時刻、経過時間、生バイト列、種別、チャンネル、値を表示する。
+ * @brief
+ * MIDIメッセージの受信時刻、経過時間、生バイト列、種別、チャンネル、値を表示する。
  * @param elapsed_sec 監視開始からの経過秒数
  * @param delta_sec 直前のMIDIメッセージからの経過秒数
  * @param bytes 受信したMIDIメッセージ
@@ -106,7 +107,8 @@ void OnMidiMessage(double delta_sec, std::vector<unsigned char>* bytes, void* us
  * @param query ポート番号またはポート名の一部を表す検索文字列
  * @return 一致するポート番号。見つからない場合は -1 。
  *
- * @note query が数字のみの場合はポート番号として扱い、範囲外の場合は -1 を返す。
+ * @note query が数字のみの場合はポート番号として扱い、範囲外の場合は -1
+ * を返す。
  * @note query が文字列である場合は、ポート名に query を含む最初のポートを返す。
  */
 int FindPort(RtMidiIn* midi_in, const std::string& query) {
@@ -127,7 +129,7 @@ int FindPort(RtMidiIn* midi_in, const std::string& query) {
 	return -1;
 }
 
-}
+}  // namespace
 
 int main(int argc, char** argv) {
 	try {
@@ -143,19 +145,19 @@ int main(int argc, char** argv) {
 			std::cout << "  [" << i << "] " << midi_in.getPortName(i) << "\n";
 		}
 
-		#pragma region Hint
+#pragma region Hint
 		if (argc < 2) {
 			std::cout << "\n開くポートを指定してください。\n"
-					  << "  midi_monitor <番号>	例: midi_monitor 0\n"
-					  << "  midi_monitor <文字列>	例: midi_monitor DDJ\n";
+			          << "  midi_monitor <番号>	例: midi_monitor 0\n"
+			          << "  midi_monitor <文字列>	例: midi_monitor DDJ\n";
 			return 1;
 		}
 		if (argc > 2) {
 			std::cout << "\n引数が多すぎます。空白を含む場合は\"\"で囲ってください。\n"
-					  << "  midi_monitor <文字列 空白含>	例: midi_monitor \"DDJ 400\" \n";
+			          << "  midi_monitor <文字列 空白含>	例: midi_monitor \"DDJ 400\" \n";
 			return 1;
 		}
-		#pragma endregion
+#pragma endregion
 
 		const std::string query = argv[1];
 		const int port = FindPort(&midi_in, query);
@@ -166,7 +168,8 @@ int main(int argc, char** argv) {
 			return 1;
 		}
 
-		// モニタ開始時刻を UserData としてコールバック内で受け取れるように渡す。
+		// モニタ開始時刻を UserData
+		// としてコールバック内で受け取れるように渡す。
 		MonitorState state{clock::now()};
 		midi_in.setCallback(&OnMidiMessage, &state);
 
@@ -174,9 +177,8 @@ int main(int argc, char** argv) {
 		midi_in.ignoreTypes(true, true, true);
 		midi_in.openPort(static_cast<unsigned int>(port));
 
-		std::cout << "\n[" << port << "] "
-				  << midi_in.getPortName(static_cast<unsigned int>(port))
-				  << " を受信中。Enter で終了します。\n\n";
+		std::cout << "\n[" << port << "] " << midi_in.getPortName(static_cast<unsigned int>(port))
+		          << " を受信中。Enter で終了します。\n\n";
 
 		// 'Enter' でアプリケーションを終了させる。
 		std::string line;
