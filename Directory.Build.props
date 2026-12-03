@@ -2,7 +2,8 @@
   <PropertyGroup>
     <RondoRoot>$(MSBuildThisFileDirectory)</RondoRoot>
     <DxLibDir>$(RondoRoot)third_party\DxLib\</DxLibDir>
-    <ExternalIncludePath>$(DxLibDir);$(ExternalIncludePath)</ExternalIncludePath>
+    <NlohmannJsonDir>$(RondoRoot)third_party\nlohmann_json\include\</NlohmannJsonDir>
+    <ExternalIncludePath>$(DxLibDir);$(NlohmannJsonDir)$(ExternalIncludePath)</ExternalIncludePath>
     <CharacterSet>MultiByte</CharacterSet>
   </PropertyGroup>
 

@@ -96,7 +96,7 @@ void PrintMessage(double elapsed_sec, double delta_sec, const std::vector<unsign
  * @note RtMidiの受信コールバックとして登録し、呼び出される。
  */
 void OnMidiMessage(double delta_sec, std::vector<unsigned char>* bytes, void* user_data) {
-	const auto* state = static_cast<const MonitorState*>(user_data);
+	const auto*  state       = static_cast<const MonitorState*>(user_data);
 	const double elapsed_sec = std::chrono::duration<double>(clock::now() - state->start_time).count();
 	PrintMessage(elapsed_sec, delta_sec, *bytes);
 }
@@ -160,7 +160,7 @@ int main(int argc, char** argv) {
 #pragma endregion
 
 		const std::string query = argv[1];
-		const int port = FindPort(&midi_in, query);
+		const int         port  = FindPort(&midi_in, query);
 
 		// 一致する MIDI 機器が見つからない。
 		if (port < 0) {

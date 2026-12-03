@@ -75,3 +75,4 @@ third_party/*
 !third_party/DxLib/
 !third_party/DxLib/**
 !third_party/rtmidi/
+!third_party/googletest/
