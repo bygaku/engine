@@ -1,5 +1,5 @@
-﻿#ifndef ENGINE_UTIL_ID_GENERATOR_H
-#define ENGINE_UTIL_ID_GENERATOR_H
+﻿#ifndef ENGINE_UTIL_ID_GENERATOR_H_
+#define ENGINE_UTIL_ID_GENERATOR_H_
 
 #include <atomic>
 #include <cassert>
@@ -18,9 +18,9 @@ public:
 	constexpr IDGenerator() noexcept = default;
 
 #pragma region Delete
-	IDGenerator(const IDGenerator&)            = delete;
+	IDGenerator			  (const IDGenerator&) = delete;
 	IDGenerator& operator=(const IDGenerator&) = delete;
-	IDGenerator(IDGenerator&&)                 = delete;
+	IDGenerator			  (IDGenerator&&)      = delete;
 	IDGenerator& operator=(IDGenerator&&)      = delete;
 #pragma endregion
 
@@ -39,5 +39,6 @@ private:
 	std::atomic<std::uint64_t> counter_{0};
 };
 
-}
-#endif  // ENGINE_UTIL_ID_GENERATOR_H
+}  // namespace rondo
+
+#endif  // ENGINE_UTIL_ID_GENERATOR_H_

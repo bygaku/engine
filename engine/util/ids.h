@@ -1,5 +1,5 @@
-﻿#ifndef ENGINE_UTIL_IDS_H
-#define ENGINE_UTIL_IDS_H
+﻿#ifndef ENGINE_UTIL_IDS_H_
+#define ENGINE_UTIL_IDS_H_
 
 #include <type_traits>
 
@@ -20,7 +20,7 @@ using ObjectID = StrongType<ObjectIDTag, int>;
  * @brief シーンインスタンスの識別子。
  * @note 0 は無効値。デフォルト構築すると無効値になる。
  */
-using SceneID  = StrongType<SceneIDTag,  int>;
+using SceneID = StrongType<SceneIDTag, int>;
 
 
 inline constexpr ObjectID kInvalidObjectID{};	///! 0 is an invalid number.
@@ -34,4 +34,4 @@ static_assert(std::is_trivially_copyable_v<SceneID>);
 
 }  // namespace rondo
 
-#endif  // ENGINE_UTIL_IDS_H
+#endif  // ENGINE_UTIL_IDS_H_

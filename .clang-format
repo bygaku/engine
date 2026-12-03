@@ -10,3 +10,9 @@ AlignConsecutiveShortCaseStatements:
   Enabled: true
 ColumnLimit: 120
 AllowShortFunctionsOnASingleLine: Inline
+AlignConsecutiveAssignments:
+  Enabled: true
+  AcrossComments: true
+AlignConsecutiveDeclarations:
+  Enabled: true
+  AcrossComments: true

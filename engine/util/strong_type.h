@@ -1,5 +1,5 @@
-﻿#ifndef ENGINE_UTIL_STRONG_TYPE_H
-#define ENGINE_UTIL_STRONG_TYPE_H
+﻿#ifndef ENGINE_UTIL_STRONG_TYPE_H_
+#define ENGINE_UTIL_STRONG_TYPE_H_
 
 #include <compare>
 #include <cstddef>
@@ -38,6 +38,7 @@ struct hash<rondo::StrongType<Tag, Type>> {
 		return hash<Type>{}(st.value);
 	}
 };
-}
 
-#endif  // ENGINE_UTIL_STRONG_TYPE_H
+}  // namespace std
+
+#endif  // ENGINE_UTIL_STRONG_TYPE_H_
