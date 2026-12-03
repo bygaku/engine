@@ -30,7 +30,7 @@ TEST(IDGeneratorTest, NeverReturnsInvalid) {
 
 TEST(IDGeneratorTest, IdsIncreaseByOne) {
 	IDGenerator<ObjectID> generator;
-	ObjectID prev = generator.Next();
+	ObjectID              prev = generator.Next();
 	for (int i = 0; i < 1000; ++i) {
 		const ObjectID next = generator.Next();
 		ASSERT_EQ(next.value, prev.value + 1);
@@ -48,7 +48,7 @@ TEST(IDGeneratorTest, GeneratorsAreIndependent) {
 
 TEST(IDGeneratorTest, WorksForEachIdType) {
 	IDGenerator<ObjectID> objects;
-	IDGenerator<SceneID> scenes;
+	IDGenerator<SceneID>  scenes;
 	EXPECT_EQ(objects.Next(), ObjectID{1});
 	EXPECT_EQ(scenes.Next(), SceneID{1});
 	EXPECT_EQ(objects.Next(), ObjectID{2});
@@ -65,10 +65,10 @@ TEST(IDGeneratorTest, WorksWithUnsigned64BitId) {
 }
 
 TEST(IDGeneratorTest, UniqueAcrossThreads) {
-	constexpr int kThreadCount = 8;
+	constexpr int kThreadCount  = 8;
 	constexpr int kIdsPerThread = 20000;
 
-	IDGenerator<ObjectID> generator;
+	IDGenerator<ObjectID>              generator;
 	std::vector<std::vector<ObjectID>> results(kThreadCount);
 
 	std::vector<std::thread> threads;

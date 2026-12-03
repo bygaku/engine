@@ -34,9 +34,7 @@ namespace std {
  */
 template <typename Tag, typename Type>
 struct hash<rondo::StrongType<Tag, Type>> {
-	size_t operator()(const rondo::StrongType<Tag, Type>& st) const noexcept {
-		return hash<Type>{}(st.value);
-	}
+	size_t operator()(const rondo::StrongType<Tag, Type>& st) const noexcept { return hash<Type>{}(st.value); }
 };
 
 }  // namespace std

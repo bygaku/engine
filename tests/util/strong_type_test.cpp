@@ -49,13 +49,13 @@ static_assert(std::is_trivially_copyable_v<FooID>);
 // ---- 実行時のテスト --------------------------------------------------------
 
 TEST(StrongTypeTest, DefaultConstructedIsInvalid) {
-	const FooID id;
+	constexpr FooID id;
 	EXPECT_EQ(id.value, 0);
 	EXPECT_FALSE(id.is_valid());
 }
 
 TEST(StrongTypeTest, ExplicitConstructionHoldsValue) {
-	const FooID id{42};
+	constexpr FooID id{42};
 	EXPECT_EQ(id.value, 42);
 	EXPECT_TRUE(id.is_valid());
 }
@@ -79,8 +79,8 @@ TEST(StrongTypeTest, OrderingComparison) {
 }
 
 TEST(StrongTypeTest, CopyKeepsValue) {
-	const FooID a{7};
-	FooID b = a;
+	constexpr FooID a{7};
+	FooID           b = a;
 	EXPECT_EQ(a, b);
 	b = FooID{8};
 	EXPECT_EQ(a.value, 7);
@@ -88,7 +88,7 @@ TEST(StrongTypeTest, CopyKeepsValue) {
 }
 
 TEST(StrongTypeTest, HashMatchesUnderlyingType) {
-	const FooID id{123};
+	constexpr FooID id{123};
 	EXPECT_EQ(std::hash<FooID>{}(id), std::hash<int>{}(123));
 }
 
@@ -118,7 +118,7 @@ TEST(StrongTypeTest, UsableInUnorderedSet) {
 
 TEST(StrongTypeTest, WorksWithOtherUnderlyingTypes) {
 	using WideID = StrongType<FooTag, std::uint64_t>;
-	const WideID id{0xFFFF'FFFF'FFFFull};
+	constexpr WideID id{0xFFFF'FFFF'FFFFull};
 	EXPECT_TRUE(id.is_valid());
 	EXPECT_FALSE(WideID{}.is_valid());
 	EXPECT_EQ(std::hash<WideID>{}(id), std::hash<std::uint64_t>{}(0xFFFF'FFFF'FFFFull));

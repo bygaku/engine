@@ -8,7 +8,7 @@
 namespace rondo {
 
 struct ObjectIDTag {};
-struct SceneIDTag  {};
+struct SceneIDTag {};
 
 /**
  * @brief オブジェクトインスタンスの識別子。
@@ -22,9 +22,8 @@ using ObjectID = StrongType<ObjectIDTag, int>;
  */
 using SceneID = StrongType<SceneIDTag, int>;
 
-
-inline constexpr ObjectID kInvalidObjectID{};	///! 0 is an invalid number.
-inline constexpr SceneID  kInvalidSceneID{};	///! 0 is an invalid number.
+inline constexpr ObjectID kInvalidObjectID{};  ///! 0 is an invalid number.
+inline constexpr SceneID  kInvalidSceneID{};   ///! 0 is an invalid number.
 
 static_assert(sizeof(ObjectID) == sizeof(int));
 static_assert(std::is_trivially_copyable_v<ObjectID>);

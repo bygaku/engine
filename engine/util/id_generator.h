@@ -18,9 +18,9 @@ public:
 	constexpr IDGenerator() noexcept = default;
 
 #pragma region Delete
-	IDGenerator			  (const IDGenerator&) = delete;
+	IDGenerator(const IDGenerator&)            = delete;
 	IDGenerator& operator=(const IDGenerator&) = delete;
-	IDGenerator			  (IDGenerator&&)      = delete;
+	IDGenerator(IDGenerator&&)                 = delete;
 	IDGenerator& operator=(IDGenerator&&)      = delete;
 #pragma endregion
 
@@ -29,7 +29,7 @@ public:
 	 * @return 次の識別子の値。
 	 */
 	[[nodiscard]] ID Next() noexcept {
-		using Type = decltype(ID::value);
+		using Type      = decltype(ID::value);
 		const auto next = counter_.fetch_add(1, std::memory_order_relaxed) + 1;
 		assert(next <= static_cast<std::uint64_t>(std::numeric_limits<Type>::max()) && "ID exhausted");
 		return ID{static_cast<Type>(next)};
