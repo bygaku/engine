@@ -93,7 +93,11 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="core\" />
-    <Folder Include="interface\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="util\ids.h" />
+    <ClInclude Include="util\id_generator.h" />
+    <ClInclude Include="util\strong_type.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -8,6 +8,8 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Engine", "Engine\Engine.vcx
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "MidiMonitor", "tools\MidiMonitor\MidiMonitor.vcxproj", "{56C4F419-3FF6-4A30-AFD0-03F8FC13CD31}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "EngineTests", "tests\EngineTests.vcxproj", "{EE79A4AF-4E69-44B9-BA8A-8612B6E9D0BD}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -26,5 +28,9 @@ Global
 		{56C4F419-3FF6-4A30-AFD0-03F8FC13CD31}.Debug|x64.Build.0 = Debug|x64
 		{56C4F419-3FF6-4A30-AFD0-03F8FC13CD31}.Release|x64.ActiveCfg = Release|x64
 		{56C4F419-3FF6-4A30-AFD0-03F8FC13CD31}.Release|x64.Build.0 = Release|x64
+		{EE79A4AF-4E69-44B9-BA8A-8612B6E9D0BD}.Debug|x64.ActiveCfg = Debug|x64
+		{EE79A4AF-4E69-44B9-BA8A-8612B6E9D0BD}.Debug|x64.Build.0 = Debug|x64
+		{EE79A4AF-4E69-44B9-BA8A-8612B6E9D0BD}.Release|x64.ActiveCfg = Release|x64
+		{EE79A4AF-4E69-44B9-BA8A-8612B6E9D0BD}.Release|x64.Build.0 = Release|x64
 	EndGlobalSection
 EndGlobal

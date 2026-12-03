@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="util">
+      <UniqueIdentifier>{11BBC7A6-434A-42CA-8067-3E0CF90FA73F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="googletest">
+      <UniqueIdentifier>{9B63A2D7-EFEE-497F-BB75-39D8347E45B5}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="util\id_generator_test.cpp">
+      <Filter>util</Filter>
+    </ClCompile>
+    <ClCompile Include="util\ids_test.cpp">
+      <Filter>util</Filter>
+    </ClCompile>
+    <ClCompile Include="util\strong_type_test.cpp">
+      <Filter>util</Filter>
+    </ClCompile>
+    <ClCompile Include="..\third_party\googletest\src\gtest-all.cc">
+      <Filter>googletest</Filter>
+    </ClCompile>
+    <ClCompile Include="..\third_party\googletest\src\gtest_main.cc">
+      <Filter>googletest</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="test_printers.h" />
+  </ItemGroup>
+</Project>
