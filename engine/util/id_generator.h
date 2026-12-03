@@ -1,4 +1,4 @@
-﻿#ifndef ENGINE_UTIL_ID_GENERATOR_H_
+#ifndef ENGINE_UTIL_ID_GENERATOR_H_
 #define ENGINE_UTIL_ID_GENERATOR_H_
 
 #include <atomic>

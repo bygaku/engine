@@ -1,4 +1,4 @@
-﻿#ifndef ENGINE_UTIL_STRONG_TYPE_H_
+#ifndef ENGINE_UTIL_STRONG_TYPE_H_
 #define ENGINE_UTIL_STRONG_TYPE_H_
 
 #include <compare>

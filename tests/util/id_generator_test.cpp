@@ -1,3 +1,6 @@
+/**
+ * @file IDGenerator のテスト
+ */
 #include "util/id_generator.h"
 
 #include <gtest/gtest.h>
@@ -108,8 +111,7 @@ TEST(IDGeneratorTest, UniqueAcrossThreads) {
 }
 
 #if GTEST_HAS_DEATH_TEST
-// 値の型の上限を超えると assert で止まる（Debug ビルドのみ）。
-// int だと 21 億回呼ぶ必要があるので、int16_t の ID で確かめる。
+// 値の型の上限を超えると assert で止まる。
 TEST(IDGeneratorDeathTest, AssertsWhenExhausted) {
 	struct SmallTag {};
 	using SmallID = StrongType<SmallTag, std::int16_t>;

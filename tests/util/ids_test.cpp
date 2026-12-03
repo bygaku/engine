@@ -1,3 +1,6 @@
+/**
+ * @file 定数ID のテスト
+ */
 #include "util/ids.h"
 
 #include <gtest/gtest.h>

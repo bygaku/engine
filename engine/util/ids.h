@@ -1,4 +1,4 @@
-﻿#ifndef ENGINE_UTIL_IDS_H_
+#ifndef ENGINE_UTIL_IDS_H_
 #define ENGINE_UTIL_IDS_H_
 
 #include <type_traits>

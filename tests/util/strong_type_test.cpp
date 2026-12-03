@@ -1,5 +1,6 @@
-// StrongType の基本動作のテスト。
-// 最初に対象ヘッダを include して、ヘッダ単体でコンパイルできることも確認する。
+/**
+ * @file StrongType の基本動作のテスト
+ */
 #include "util/strong_type.h"
 
 #include <gtest/gtest.h>
@@ -22,9 +23,7 @@ struct BarTag {};
 using FooID = StrongType<FooTag, int>;
 using BarID = StrongType<BarTag, int>;
 
-// ---- コンパイル時の性質 ----------------------------------------------------
-
-// int から暗黙には作れない（explicit コンストラクタ）。
+// int から暗黙には作れない。
 static_assert(!std::is_convertible_v<int, FooID>);
 static_assert(std::is_constructible_v<FooID, int>);
 
@@ -46,8 +45,6 @@ static_assert(FooID{1} < FooID{2});
 static_assert(sizeof(FooID) == sizeof(int));
 static_assert(std::is_trivially_copyable_v<FooID>);
 
-// ---- 実行時のテスト --------------------------------------------------------
-
 TEST(StrongTypeTest, DefaultConstructedIsInvalid) {
 	constexpr FooID id;
 	EXPECT_EQ(id.value, 0);
@@ -61,8 +58,7 @@ TEST(StrongTypeTest, ExplicitConstructionHoldsValue) {
 }
 
 TEST(StrongTypeTest, NegativeValueIsValid) {
-	// 無効値は 0 だけ。負の値は有効として扱う。
-	EXPECT_TRUE(FooID{-1}.is_valid());
+	EXPECT_TRUE(FooID{-1}.is_valid());  // 無効値は 0 だけ。負の値は有効として扱う。
 }
 
 TEST(StrongTypeTest, EqualityComparison) {
